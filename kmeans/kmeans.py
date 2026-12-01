@@ -103,8 +103,25 @@ def calc_final_avgpoints():
         count = int(wonpoints_cumul[i, 3])
         avgpoints[i, :] = wonpoints_cumul[i, :3] / count
         avgpoints = np.int_(np.round(avgpoints)) # https://www.geeksforgeeks.org/python/how-to-convert-numpy-array-of-floats-into-integers/#:~:text=Using%20np%2Eint%5F%28%29
-        print(f"Final avgpoint {i}: {avgpoints[i, :3]} - won {count} measurements")
+        print(f"avgpoint {i}: {avgpoints[i, :3]} - won {count} measurements")
 
+
+def sort_final_avgpoints():
+    global avgpoints
+    sorted = np.zeros((6, 3))
+    
+    j = 0
+    for i in range(0, len(avgpoints), 2):
+        sorted[i] = avgpoints[np.argmax(avgpoints[:, j])]
+        sorted[i+1] = avgpoints[np.argmin(avgpoints[:, j])]
+        j+=1
+
+    avgpoints = np.int_(np.round(sorted))
+
+    directionlabels = ['x up', 'x down', 'y up', 'y down', 'z up', 'z down']
+    print("\nFinal sorted avgpoints (note that the indexing probably differs from former):")
+    for i in range(len(avgpoints)):
+        print(f"avgpoint {i} -> {directionlabels[i]}:\t{avgpoints[i]}")
 
 
 def arr_2d_to_c_file(array_in, filename_out:str, arrayname_out:str, dtype_out:str):
@@ -126,7 +143,7 @@ def arr_2d_to_c_file(array_in, filename_out:str, arrayname_out:str, dtype_out:st
                 elif j == d2-1 and i < d1-1:
                     f.write(" },\n\t{")
                 else:
-                    f.write(" },\n};")
+                    f.write(" },\n};\n")
         f.close()
 
 
@@ -134,10 +151,12 @@ init_testdata()
 random_avgpoints()
 calc_dist_cumul()
 calc_final_avgpoints()
+sort_final_avgpoints()
+
 
 # !! "secret" in the name ignores the file for git.
 # Rename the final file.
-arr_2d_to_c_file(avgpoints, "avgpoints_secret.h", "avgpoints", "static const int")
+arr_2d_to_c_file(avgpoints, "avgpoints.h", "CP", "static const int")
 
 
 colors = [
