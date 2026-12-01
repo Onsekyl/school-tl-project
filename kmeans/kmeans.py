@@ -37,7 +37,7 @@ def init_testdata():
     ROWS_PER_FILE = 100
     
     filelist = sorted(glob.glob('*[0-5]/sensordata_*')) # https://stackoverflow.com/a/3348761
-    # print(filelist)
+    print(filelist)
     len_filelist = len(filelist)
 
     testdata = np.zeros((ROWS_PER_FILE * len_filelist, 3))
