@@ -24,3 +24,6 @@ TODO: INSERT THE FINAL ARCHITECTURE DIAGRAM
 - Ethernet
 - Wi-Fi (end PC connection to the campus network)
 
+
+#Sensor data converted to a waveform
+<img width="2384" height="1482" alt="image" src="https://github.com/user-attachments/assets/519a9b01-2dba-400a-b70b-465b56a12286" />
