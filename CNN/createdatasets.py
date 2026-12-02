@@ -35,7 +35,7 @@ y_va = np.array(va_y, dtype=np.int32)
 ds_tr = (tf.data.Dataset.from_tensor_slices((X_tr, y_tr))
          .shuffle(len(X_tr))
          .batch(32)
-         .prefetch(tf.data.AUTOTUNE))
+         .prefetch(tf.data.AUTOTUNE))x
 ds_va = (tf.data.Dataset.from_tensor_slices((X_va, y_va))
          .batch(32)
          .prefetch(tf.data.AUTOTUNE))  # no shuffle for validation
