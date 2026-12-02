@@ -25,5 +25,8 @@ TODO: INSERT THE FINAL ARCHITECTURE DIAGRAM
 - Wi-Fi (end PC connection to the campus network)
 
 
-#Sensor data converted to a waveform
+# Sensor data converted to a waveform
 <img width="2384" height="1482" alt="image" src="https://github.com/user-attachments/assets/519a9b01-2dba-400a-b70b-465b56a12286" />
+
+# Confusion matrix from Nordic kit's kmeans algorithm, plotted with python matplotlib
+<img width="952" height="1036" alt="image" src="https://github.com/user-attachments/assets/3e08db7a-1df2-411d-9c8f-6377fa53e4cd" />
