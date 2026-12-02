@@ -1,14 +1,12 @@
 import numpy as np
 import matplotlib.pyplot as plt
-import serial as serial
+import serial
 import sys
-import seaborn as sns
-import tensorflow as tf
 from sklearn import metrics
 
 matrix = np.zeros((6,6))
-actual = np.random.randint(0,6,size=1000)
-predicted = np.random.randint(0,6,size=1000)
+received = [None] * 10
+
 
 def ReadData():
     # MAC-address on Linux/Windows and UUID on Mac (Darwin).
@@ -18,31 +16,32 @@ def ReadData():
         ser.open()
         ser.read() 
     else:
-        ser = serial.Serial()
-        ser.port = 'COM1'
-        ser.open()
-        ser.read() 
+        ser = serial.Serial('COM14', 115200, timeout=None)
+        print(f"Connected to {ser.name}")
+
+        for i in range(9):
+            received[i] = ser.readline()
+            # print(received[i].decode('utf-8').strip())
+        ser.close()
 
 
+def ParseCM():
+    for j in range(3, 9):
+        i = j-3
+        for k in range(len(matrix[i])):
+            matrix[i][k] = np.int_(received[j].split()[k+1])
 
-confusion_matrix = metrics.confusion_matrix(actual, predicted)
-
-cm_display = metrics.ConfusionMatrixDisplay(confusion_matrix = confusion_matrix, display_labels = [0, 1, 2, 3, 4 ,5])
-
-cm_display.plot()
-plt.show()
-
-
+    # print(matrix)
 
 
+def displayCM():
+    cm_display = metrics.ConfusionMatrixDisplay(confusion_matrix = matrix, display_labels =
+                                            ['x up', 'x down', 'y up', 'y down', 'z up' ,'z down'])
+
+    cm_display.plot(values_format='.0f')
+    plt.show()
 
 
-# confusion_mtx = tf.math.confusion_matrix(y_true, y_pred)
-# plt.figure(figsize=(10, 8))
-# sns.heatmap(confusion_mtx,
-#             xticklabels=label_names,
-#             yticklabels=label_names,
-#             annot=True, fmt='g')
-# plt.xlabel('Prediction')
-# plt.ylabel('Label')
-# plt.show()
+ReadData()
+ParseCM()
+displayCM()
