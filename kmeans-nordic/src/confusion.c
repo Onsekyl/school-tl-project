@@ -27,14 +27,14 @@
 // 						 {0,0,2}
 // };
 
-int measurements[6][3]={
-	                     {1,0,0},
-						 {2,0,0},
-						 {0,1,0},
-						 {0,2,0},
-						 {0,0,1},
-						 {0,0,2}
-};
+// int measurements[6][3]={
+// 	                     {1,0,0},
+// 						 {2,0,0},
+// 						 {0,1,0},
+// 						 {0,2,0},
+// 						 {0,0,1},
+// 						 {0,0,2}
+// };
 
 int CM[6][6]= {0};
 
@@ -62,6 +62,14 @@ void makeHundredFakeClassifications(void)
    printk("Make your own implementation for this function if you need this\n");
 }
 
+void makeHundredClassifications(int direction)
+{
+   for (int i = 0; i < 100; i++)
+   {
+      makeOneClassificationAndUpdateConfusionMatrix(direction);
+   }
+}
+
 void makeOneClassificationAndUpdateConfusionMatrix(int direction)
 {
    /**************************************
@@ -74,7 +82,7 @@ void makeOneClassificationAndUpdateConfusionMatrix(int direction)
    struct Measurement m = readADCValue();
    printk("%d, %d, %d\n", m.x, m.y, m.z);
    uint16_t winnerIndex = calculateDistanceToAllCentrePointsAndSelectWinner(m.x, m.y, m.z);
-   CM[winnerIndex][direction] += 1;
+   CM[direction][winnerIndex] += 1;
 }
 
 int calculateDistanceToAllCentrePointsAndSelectWinner(int x,int y,int z)

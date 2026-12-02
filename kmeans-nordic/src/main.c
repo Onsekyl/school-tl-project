@@ -60,7 +60,8 @@ static void button_changed(uint32_t button_state, uint32_t has_changed)
 	
 	if ((has_changed & USER_BUTTON_3) && (button_state & USER_BUTTON_3)) 
 	{
-		printk("Button 3 down, making fake 100 meas or one real meas depending on DEBUG state\n");
+		printk("Button 3 down, changing direction\n");
+		// printk("Button 3 down, making fake 100 meas or one real meas depending on DEBUG state\n");
 		#if DEBUG
 		direction = 0;
 		makeHundredFakeClassifications();
@@ -93,15 +94,17 @@ static void button_changed(uint32_t button_state, uint32_t has_changed)
 			break;
 		}
 
-		struct Measurement m = readADCValue();
-		printk("x = %d,  y = %d,  z = %d\n",m.x,m.y,m.z);
+		// struct Measurement m = readADCValue();
+		// printk("x = %d,  y = %d,  z = %d\n",m.x,m.y,m.z);
 		#endif
 	}		
 
 	if ((has_changed & USER_BUTTON_4) && (button_state & USER_BUTTON_4)) 
 	{
-		printk("button 4 down, one meas and classification with current direction =%d\n",direction);
-		makeOneClassificationAndUpdateConfusionMatrix(direction);
+		printk("button 4 down, hundred meas and classification with current direction =%d\n", direction);
+		makeHundredClassifications(direction);
+		// printk("button 4 down, one meas and classification with current direction =%d\n",direction);
+		// makeOneClassificationAndUpdateConfusionMatrix(direction);
 		printConfusionMatrix();
 	}		
 }
