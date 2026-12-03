@@ -30,3 +30,6 @@ TODO: INSERT THE FINAL ARCHITECTURE DIAGRAM
 
 # Confusion matrix from Nordic kit's kmeans algorithm, plotted with python matplotlib
 <img width="952" height="1036" alt="image" src="https://github.com/user-attachments/assets/3e08db7a-1df2-411d-9c8f-6377fa53e4cd" />
+
+# Confusion matrix from Nordic kit's random forest algorithm, plotted with python matplotlib
+<img width="1051" height="1036" alt="image" src="https://github.com/user-attachments/assets/335a2c98-ae2b-411d-a4fc-b0752ac3290a" />
