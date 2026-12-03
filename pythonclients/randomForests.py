@@ -233,7 +233,7 @@ def init_testdata():
     global data
     ROWS_PER_FILE = 100
     
-    filelist = sorted(glob.glob('kmeans/*[0-5]/sensordata_*')) # https://stackoverflow.com/a/3348761
+    filelist = sorted(glob.glob('../kmeans/*[0-5]/sensordata_*')) # https://stackoverflow.com/a/3348761
     print(filelist)
     len_filelist = len(filelist)
 
@@ -251,7 +251,7 @@ X_data = data[:,0:3]
 N=600
 
 # Train/test
-idx = int(0.7 * N)
+idx = int(1 * N)
 X_train, X_test = X_data[:idx], X_data[idx:]
 y_train, y_test = y_data[:idx], y_data[idx:]
 
