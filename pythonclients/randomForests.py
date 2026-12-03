@@ -17,6 +17,7 @@
 import numpy as np
 import matplotlib.pyplot as plt
 from collections import Counter
+import glob
 
 
 # =======================================
@@ -211,24 +212,42 @@ class RandomForest:
 # =======================================
 # 6. LET'S GENERATE ACCELOMETER DATA
 # =======================================
-np.random.seed(0)
+#np.random.seed(0)
 # There are 6 classes:
 # X direction down => X = 1800, label = 0
 # X direction up => X = 1200, label = 1
 # etc.
 data = np.zeros((600,4))
-data[0:100,:] = np.array([1800,1500,1500,0])
-data[100:200,:] = np.array([1200,1500,1500,1])
-data[200:300,:] = np.array([1500,1800,1500,2])
-data[300:400,:] = np.array([1500,1200,1500,3])
-data[400:500,:] = np.array([1500,1500,1800,4])
-data[500:600,:] = np.array([1500,1500,1200,5])
-data[:,0:3] = data[:,0:3] + 70*np.random.rand(600, 3)
+# data[0:100,:] = np.array([1800,1500,1500,0])
+# data[100:200,:] = np.array([1200,1500,1500,1])
+# data[200:300,:] = np.array([1500,1800,1500,2])
+# data[300:400,:] = np.array([1500,1200,1500,3])
+# data[400:500,:] = np.array([1500,1500,1800,4])
+# data[500:600,:] = np.array([1500,1500,1200,5])
+# data[:,0:3] = data[:,0:3] + 70*np.random.rand(600, 3)
 
+
+
+
+def init_testdata():
+    global data
+    ROWS_PER_FILE = 100
+    
+    filelist = sorted(glob.glob('kmeans/*[0-5]/sensordata_*')) # https://stackoverflow.com/a/3348761
+    print(filelist)
+    len_filelist = len(filelist)
+
+    # data = np.zeros((ROWS_PER_FILE * len_filelist, 3))
+
+    for i in range(len_filelist):
+        start = ROWS_PER_FILE * i
+        end = ROWS_PER_FILE * (i+1)
+        data[start:end] = np.loadtxt(filelist[i], delimiter=',', skiprows=1, usecols=(2,3,4, 5), dtype=int)
+    print(data)
+
+init_testdata()
 y_data = data[:,3]
-
 X_data = data[:,0:3]
-
 N=600
 
 # Train/test
