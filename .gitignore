@@ -7,8 +7,10 @@ build/
 *drawio.bkp
 *drawio.dtmp
 
-# Measurements received with python client
+# Include sensordata that should persist (!), and ignore the rest
 sensordata*
+!kmeans/*/sensordata*
+!random-forest-python/*/sensordata*
 
 #PYTHONI --alku
 __pycache__/
