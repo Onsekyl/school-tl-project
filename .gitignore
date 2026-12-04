@@ -9,8 +9,8 @@ build/
 
 # Include sensordata that should persist (!), and ignore the rest
 sensordata*
-!kmeans/*/sensordata*
-!random-forest-python/*/sensordata*
+!kmeans-python/*/sensordata*
+!extra-random-forest-python/*/sensordata*
 
 #PYTHONI --alku
 __pycache__/

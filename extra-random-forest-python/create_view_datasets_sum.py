@@ -95,33 +95,3 @@ for r, c in enumerate(classes_present):
 
 plt.tight_layout()
 plt.show()
-
-# fs = 4400  # sample rate in Hz, set yours
-# ch = 0      # channel to analyze
-
-# # stft works on the last axis, so move time last: [n, ch, rows]
-# x = tf.transpose(X_tr, [0, 2, 1])
-# S = tf.abs(tf.signal.stft(x, frame_length=128, frame_step=32))  # [n, ch, frames, bins]
-# S_db = (20 * tf.math.log(S + 1e-6) / tf.math.log(10.0)).numpy()
-
-# n_frames = S_db.shape[2]
-# t_max = (128 + 32 * (n_frames - 1)) / fs  # time at the end of the last frame
-
-# fig, axes = plt.subplots(len(classes_present), n_per_class,
-#                          figsize=(4 * n_per_class, 2.5 * len(classes_present)),
-#                          sharex=True, sharey=True, squeeze=False)
-
-# for r, c in enumerate(classes_present):
-#     idx = np.where(y_tr == c)[0][:n_per_class]
-#     for k, i in enumerate(idx):
-#         ax = axes[r, k]
-#         im = ax.imshow(S_db[i, ch].T, origin="lower", aspect="auto",
-#                        extent=[0, t_max, 0, fs / 2])
-#         ax.set_title(f"label {c} | {tr_p[i].split('/')[-1]}", fontsize=8)
-#         ax.set_xlabel("time (s)")
-#         ax.set_ylabel("freq (Hz)")
-#         ax.label_outer()
-
-# fig.colorbar(im, ax=axes, label="power (dB)")
-# plt.show()
-

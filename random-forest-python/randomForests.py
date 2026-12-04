@@ -233,7 +233,7 @@ def init_testdata():
     global data
     ROWS_PER_FILE = 100
     
-    filelist = sorted(glob.glob('../kmeans/*[0-5]/sensordata_*')) # https://stackoverflow.com/a/3348761
+    filelist = sorted(glob.glob('../kmeans-python/*[0-5]/sensordata_*')) # https://stackoverflow.com/a/3348761
     print(filelist)
     len_filelist = len(filelist)
 
