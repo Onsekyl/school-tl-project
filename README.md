@@ -28,9 +28,6 @@ TODO: INSERT THE FINAL ARCHITECTURE DIAGRAM
 # Sensor data converted to a waveform
 <img width="2384" height="1482" alt="image" src="https://github.com/user-attachments/assets/519a9b01-2dba-400a-b70b-465b56a12286" />
 
-# Confusion matrix from Nordic kit's kmeans algorithm, plotted with python matplotlib
-<img width="952" height="1036" alt="image" src="https://github.com/user-attachments/assets/3e08db7a-1df2-411d-9c8f-6377fa53e4cd" />
-
 # Confusion matrix from Nordic kit's random forest algorithm, plotted with python matplotlib
 <img width="1051" height="1036" alt="image" src="https://github.com/user-attachments/assets/335a2c98-ae2b-411d-a4fc-b0752ac3290a" />
 
@@ -62,33 +59,16 @@ After the first round, some of the center points might not win any clusters at a
 ### Every center point has won atleast 75 points
 <img width="896" height="212" alt="image" src="https://github.com/user-attachments/assets/ce76a386-24d5-447f-a08f-b5d888492543" />
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+---
+Now the centroids should be centered to clusters, cannot expect perfect result since the data isn't perfect:
 
 <img width="1846" height="1494" alt="image" src="https://github.com/user-attachments/assets/cbe28c19-f6b7-4610-a78a-60a41447a436" />
 
+---
 
-
+The next step we did is we wrote the same algorithm to Nordic Semiconductors NRF5340DK and made a confusion matrix, we read the data from the nrf using Python PySerial and display the matrix using matplotlib:
+# Confusion matrix from Nordic kit's kmeans algorithm, plotted with python matplotlib
+<img width="952" height="1036" alt="image" src="https://github.com/user-attachments/assets/3e08db7a-1df2-411d-9c8f-6377fa53e4cd" />
 
 
 
