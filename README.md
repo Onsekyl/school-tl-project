@@ -5,10 +5,11 @@
 1. Collect acceleration data with GY-61 ADXL335 accelerometer and Nordic Semiconductor's nRF5340DK dev kit.
 2. Send the data to Raspberry Pi 3 using Bluetooth Low Energy.
 3. Raspberry Pi 3 forwards the data to a MySQL database which is located at the linux server in a campus network.
-4. Fetch the collected orientation/acceleration data to a PC and use it for machine learning (Python, K-Means algorithm).
+4. Fetch the collected orientation/acceleration data to a PC and use it for machine learning (Python, K-Means algorithm, Random Forest Algorithm).
 5. The end goal for the model is to recognise the correct orientation from the data.
 
 # Architecture
+<img width="2064" height="1704" alt="tl-project-architecture-diagram drawio (1)" src="https://github.com/user-attachments/assets/467bfd98-2f25-47df-a355-b7bf08d1e22c" />
 TODO: INSERT THE FINAL ARCHITECTURE DIAGRAM
 
 # Core Components
@@ -28,8 +29,7 @@ TODO: INSERT THE FINAL ARCHITECTURE DIAGRAM
 # Sensor data converted to a waveform
 <img width="2384" height="1482" alt="image" src="https://github.com/user-attachments/assets/519a9b01-2dba-400a-b70b-465b56a12286" />
 
-# Confusion matrix from Nordic kit's random forest algorithm, plotted with python matplotlib
-<img width="1051" height="1036" alt="image" src="https://github.com/user-attachments/assets/335a2c98-ae2b-411d-a4fc-b0752ac3290a" />
+
 
 
 
@@ -70,12 +70,34 @@ The next step we did is we wrote the same algorithm to Nordic Semiconductors NRF
 # Confusion matrix from Nordic kit's kmeans algorithm, plotted with python matplotlib
 <img width="952" height="1036" alt="image" src="https://github.com/user-attachments/assets/3e08db7a-1df2-411d-9c8f-6377fa53e4cd" />
 
+# Random Forest
+We also made an random forest algorithm for the same data, 100 measurement per csv file, X,Y,Z axis and the data looks the same:
+### Csv data file
+<img width="448" height="587" alt="Screenshot 2026-12-04 at 12 01 22" src="https://github.com/user-attachments/assets/1d005a2d-110a-4d85-980c-da2c0f5301e5" />
+
+---
+
+We made this by first importing the data to the randomforest script in Python 
+
+
+### Confusion matrix from Nordic kit's random forest algorithm, plotted with python matplotlib
+<img width="1051" height="1036" alt="image" src="https://github.com/user-attachments/assets/335a2c98-ae2b-411d-a4fc-b0752ac3290a" />
+
+# Extras
+
+Our extra assignment was to collect Z axis acceleration and use it to determine eg. if excavator driver's bench was moving up and down too fast. This is important since if the bench accelerates too fast it can cause back pain and other problems for the driver. We solved this by collecting acceleration data, running it through a random forest algorithm to determine if the acceleration is too fast, we did 3 groups of measurement one where the acceleration is slow which is not dangerous, a measurement where the movement is on the normal level and one where the acceleration is dangerous.
+
+According to https://www.hseblog.com/whole-body-vibration/, EU exposure action value for acceleration is 0.5m/s^2 and hard legal ceiling value is 1.15m/s^2 here's a visualization of how the force affects the driver:
+### Visualization https://www.hseblog.com/whole-body-vibration/
+<img width="1412" height="1708" alt="image" src="https://github.com/user-attachments/assets/54235a3b-d125-438f-a235-77916a329e20" />
+
+---
+
+### Sensor data collection
+We collected the data using NRF5340DK and GY-61 accelerometer, and transfered the data to the computer via BLE. The data has 3 labels (groups) and inside each one there are 5 measurements. 1 measurement is approximately 1 second long and creates a .csv file that is 4400 lines long. The data looks like this:
+
+### Data
+<img width="460" height="1164" alt="image" src="https://github.com/user-attachments/assets/1f654786-99d1-464d-bb9f-4a80bf99ee38" />
 
 
 
-
-
-
-
-### kmeans dot cloud
- <img width="987" height="788" alt="Screenshot 2026-12-04 at 11 51 26" src="https://github.com/user-attachments/assets/43d8d114-675c-4172-8e46-9da5013854f0" />
