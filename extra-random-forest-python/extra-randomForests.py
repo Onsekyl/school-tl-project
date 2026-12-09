@@ -259,7 +259,7 @@ X_data = data[:, 0:3]
 N=len(data)
 
 # Train/test
-idx = int(0.9 * N)
+idx = int(1 * N)
 X_train, X_test = X_data[:idx], X_data[idx:]
 y_train, y_test = y_data[:idx], y_data[idx:]
 
