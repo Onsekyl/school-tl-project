@@ -36,7 +36,7 @@ def ParseCM():
 
 def displayCM():
     cm_display = metrics.ConfusionMatrixDisplay(confusion_matrix = matrix, display_labels =
-                                            ['x up', 'x down', 'y up', 'y down', 'z up' ,'z down'])
+                                            ['minor', 'medium', 'high'])
 
     cm_display.plot(values_format='.0f')
     plt.show()

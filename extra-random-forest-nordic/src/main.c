@@ -31,13 +31,9 @@
 
 #define DEBUG 0  // 0 = changes direction when button 3 is pressed
                  // 1 = fake 100 measurements done to each 6 directions when 3 pressed.
-static int direction = 0;	// 0 = x direction high
-							// 1 = x directon low	
-							// 2 = y direction high
-							// 3 = y direction low
-							// 4 = z direction high
-							// 5 = z direction low
-                				 
+static int direction = 0;	// 0 = minor vibration
+							// 1 = medium vibration	
+							// 2 = high vibration
 
 LOG_MODULE_REGISTER(MAIN, LOG_LEVEL_INF);
 
@@ -67,28 +63,18 @@ static void button_changed(uint32_t button_state, uint32_t has_changed)
 		makeHundredFakeClassifications();
 		printConfusionMatrix();
 		#else
-        direction = (direction +1)%6;
+        direction = (direction +1)%3;
 		switch (direction)
 		{
 		case 0:
-			printk("Direction is now set x = high\n");
+			printk("Label is now set 0: 'minor vibration'\n");
 			break;
 		case 1:
-			printk("Direction is now set x = low\n");
+			printk("Label is now set 1: 'medium vibration'\n");
 			break;
 		case 2:
-			printk("Direction is now set y = high\n");
+			printk("Label is now set 2: 'high vibration'\n");
 			break;
-		case 3:
-			printk("Direction is now set y = low\n");
-			break;
-		case 4:
-			printk("Direction is now set z = high\n");
-			break;
-		case 5:
-			printk("Direction is now set z = low\n");
-			break;
-		
 		default:
 		    printk("Wrong direction set!!!\n");
 			break;
