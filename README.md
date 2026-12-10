@@ -77,8 +77,15 @@ We also made an random forest algorithm for the same data, 100 measurement per c
 
 ---
 
-We made this by first importing the data to the randomforest script in Python 
+First step is to split the data X,Y,Z goes on x_data and labels go on y_data. 
 
+---
+
+Then we train and create the forest, we have 10 trees which have depth 4.2 axes per split, we draw a bootstrap of 600 rows and build a decision tree on that sample and at each node it picks 2 random axes and run find_best_split and in the function we call gini_impurity. It keeps the axis with the higher gain, sends rows with value < threshold left and the rest right, and recurses. The whole left branch is built down to its leaves before the right branch starts. A node becomes a leaf when depth 4 is reached, when all labels are the same, or when no split gives any gain. The leaf stores the most common label. Then we call export_to_c script which generates a .h file which contains values for the decision tree, so we can do the random forest on Nordic NRF5340DK.
+
+---
+
+Then we import the .h to Nordic NRF5340DK and train a forest. We do this with the Nordics push button and GY-61 sensor. When button is pushed we take 100 measurements and train the forest by comparing the measurements to the .h file's values and make decisions based on that. Then we generate a confusion matrix and read it with python's PySerial and plot a confusion matrix using matplotlib.
 
 ### Confusion matrix from Nordic kit's random forest algorithm, plotted with python matplotlib
 <img width="1051" height="1036" alt="image" src="https://github.com/user-attachments/assets/335a2c98-ae2b-411d-a4fc-b0752ac3290a" />
@@ -98,6 +105,7 @@ We collected the data using NRF5340DK and GY-61 accelerometer, and transfered th
 
 ### Data
 <img width="460" height="1164" alt="image" src="https://github.com/user-attachments/assets/1f654786-99d1-464d-bb9f-4a80bf99ee38" />
+
 
 
 
