@@ -23,7 +23,7 @@ def ReadData():
         ser = serial.Serial('COM14', 115200, timeout=None)
         print(f"Connected to {ser.name}")
 
-        for i in range(9):
+        for i in range(6):
             received[i] = ser.readline()
             # print(received[i].decode('utf-8').strip())
         ser.close()
