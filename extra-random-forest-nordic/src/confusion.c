@@ -98,10 +98,10 @@ float calculateStandardDeviation(uint16_t value[4400])
    variance = sumsqr / (float)n;
    stddeviation = sqrt(variance);
    
-   printf("Number of items: %d<br>", n);
-   printf("Mean: %.6f<br>", mean);
-   printf("Variance: %.6f<br>", variance);
-   printf("Standard deviation: %.6f<br>", stddeviation);
+   // printf("Number of items: %d<br>", n);
+   // printf("Mean: %.6f<br>", mean);
+   // printf("Variance: %.6f<br>", variance);
+   // printf("Standard deviation: %.6f<br>", stddeviation);
    return stddeviation;
 }
 
@@ -129,10 +129,9 @@ void makeClassificationAndUpdateConfusionMatrix(int direction)
       mMax = max(mMax, mSum[i]);
    }
 
-   
    float stdDeviation = calculateStandardDeviation(mSum);
    double features[] = {mMin, mMax, stdDeviation};
-   printk("Min = %f, Max = %f, StdDeviation = %f\n", features[0], features[1], features[2]);
+   printk("Min = %.0f, Max = %.0f, StdDeviation = %.3f\n", features[0], features[1], features[2]);
 
    uint16_t winnerIndex = rf_predict(features);
    // // printk("%d\n", winnerIndex);
