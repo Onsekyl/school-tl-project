@@ -101,8 +101,8 @@ static void button_changed(uint32_t button_state, uint32_t has_changed)
 
 	if ((has_changed & USER_BUTTON_4) && (button_state & USER_BUTTON_4)) 
 	{
-		printk("button 4 down, hundred meas and classification with current direction =%d\n", direction);
-		makeHundredClassifications(direction);
+		printk("button 4 down, 4400 meas and classification with current direction =%d\n", direction);
+		makeClassificationAndUpdateConfusionMatrix(direction);
 		// printk("button 4 down, one meas and classification with current direction =%d\n",direction);
 		// makeOneClassificationAndUpdateConfusionMatrix(direction);
 		printConfusionMatrix();
