@@ -1,6 +1,6 @@
-<mxfile host="app.diagrams.net" agent="5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/90.0.4430.212 Safari/537.36">
+<mxfile host="Electron" agent="5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/90.0.4430.212 Safari/537.36">
   <diagram id="5f0bae14-7c28-e335-631c-24af17079c00" name="Page-1">
-    <mxGraphModel dx="2046" dy="2159" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1100" pageHeight="850" math="0" shadow="0">
+    <mxGraphModel dx="851" dy="1434" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1100" pageHeight="850" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
@@ -26,7 +26,7 @@
           <mxGeometry height="160" width="240" x="60" y="160" as="geometry" />
         </mxCell>
         <mxCell id="cvAxpYU8t3UGLaGzyy_M-3" parent="1" style="verticalAlign=top;align=left;spacingTop=8;spacingLeft=2;spacingRight=12;shape=cube;size=10;direction=south;fontStyle=4;html=1;rounded=0;shadow=0;comic=0;labelBackgroundColor=none;strokeWidth=1;fontFamily=Verdana;fontSize=12" value="&amp;lt;&amp;lt;GY-61 ADXL335 Driver&amp;gt;&amp;gt;" vertex="1">
-          <mxGeometry height="101.82" width="216.67" x="60" y="193.18" as="geometry" />
+          <mxGeometry height="116.82" width="216.67" x="60" y="193.18" as="geometry" />
         </mxCell>
         <mxCell id="39150e848f15840c-3" parent="1" style="verticalAlign=top;align=left;spacingTop=8;spacingLeft=2;spacingRight=12;shape=cube;size=10;direction=south;fontStyle=4;html=1;rounded=0;shadow=0;comic=0;labelBackgroundColor=none;strokeWidth=1;fontFamily=Verdana;fontSize=12;" value="&amp;lt;&amp;lt;GY-61 ADXL335&amp;gt;&amp;gt;" vertex="1">
           <mxGeometry height="100" width="160" x="88.33" y="-50" as="geometry" />
@@ -63,7 +63,7 @@
           <mxGeometry height="70" width="160" x="780" y="480" as="geometry" />
         </mxCell>
         <mxCell id="B2WZxgksIIhwWKX246hA-31" parent="1" style="verticalAlign=top;align=left;spacingTop=8;spacingLeft=2;spacingRight=12;shape=cube;size=10;direction=south;fontStyle=4;html=1;rounded=0;shadow=0;comic=0;labelBackgroundColor=none;strokeWidth=1;fontFamily=Verdana;fontSize=12;" value="&amp;lt;&amp;lt;TCP Server Socket&amp;gt;&amp;gt;" vertex="1">
-          <mxGeometry height="70" width="160" x="780" y="560" as="geometry" />
+          <mxGeometry height="70" width="170" x="780" y="560" as="geometry" />
         </mxCell>
         <mxCell id="B2WZxgksIIhwWKX246hA-16" edge="1" parent="1" source="B2WZxgksIIhwWKX246hA-11" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;entryPerimeter=0;defaultLabelBackgroundColor=page;endArrow=classic;strokeColor=#006EAF;strokeWidth=2;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=11;fontColor=default;labelBackgroundColor=default;fillColor=#1ba1e2;" target="B2WZxgksIIhwWKX246hA-13">
           <mxGeometry relative="1" as="geometry" />
@@ -104,16 +104,16 @@
           <mxGeometry height="55" width="250" x="410" y="487.5" as="geometry" />
         </mxCell>
         <mxCell id="d3Ppp_Q7__eon392ECRt-1" parent="1" style="verticalAlign=top;align=left;spacingTop=8;spacingLeft=2;spacingRight=12;shape=cube;size=10;direction=south;fontStyle=4;html=1;rounded=0;shadow=0;comic=0;labelBackgroundColor=none;strokeWidth=1;fontFamily=Verdana;fontSize=12" value="Python BLE Client" vertex="1">
-          <mxGeometry height="180" width="200" x="420" y="120" as="geometry" />
+          <mxGeometry height="160" width="200" x="420" y="120" as="geometry" />
         </mxCell>
         <mxCell id="d3Ppp_Q7__eon392ECRt-2" parent="1" style="verticalAlign=top;align=left;spacingTop=8;spacingLeft=2;spacingRight=12;shape=cube;size=10;direction=south;fontStyle=4;html=1;rounded=0;shadow=0;comic=0;labelBackgroundColor=none;strokeWidth=1;fontFamily=Verdana;fontSize=12" value="Software for measuring&amp;nbsp;&lt;div&gt;sensor data and sending&lt;/div&gt;&lt;div&gt;it via BLE&lt;/div&gt;" vertex="1">
-          <mxGeometry height="55" width="188.33" x="71.67" y="230" as="geometry" />
+          <mxGeometry height="70" width="188.33" x="71.67" y="230" as="geometry" />
         </mxCell>
         <mxCell id="d3Ppp_Q7__eon392ECRt-3" parent="1" style="verticalAlign=top;align=left;spacingTop=8;spacingLeft=2;spacingRight=12;shape=cube;size=10;direction=south;fontStyle=4;html=1;rounded=0;shadow=0;comic=0;labelBackgroundColor=none;strokeWidth=1;fontFamily=Verdana;fontSize=12" value="Works as a bridge to the OAMK&lt;div&gt;network&lt;/div&gt;" vertex="1">
-          <mxGeometry height="240" width="240" x="770" y="80" as="geometry" />
+          <mxGeometry height="220" width="240" x="770" y="80" as="geometry" />
         </mxCell>
         <mxCell id="d3Ppp_Q7__eon392ECRt-4" parent="1" style="verticalAlign=top;align=left;spacingTop=8;spacingLeft=2;spacingRight=12;shape=cube;size=10;direction=south;fontStyle=4;html=1;rounded=0;shadow=0;comic=0;labelBackgroundColor=none;strokeWidth=1;fontFamily=Verdana;fontSize=12;" value="Random forest algorithm" vertex="1">
-          <mxGeometry height="55" width="250" x="415" y="550" as="geometry" />
+          <mxGeometry height="55" width="250" x="410" y="550" as="geometry" />
         </mxCell>
         <mxCell id="B2WZxgksIIhwWKX246hA-47" parent="1" style="verticalAlign=top;align=left;spacingTop=8;spacingLeft=2;spacingRight=12;shape=cube;size=10;direction=south;fontStyle=4;html=1;rounded=0;shadow=0;comic=0;labelBackgroundColor=none;strokeWidth=1;fontFamily=Verdana;fontSize=12;" value="&amp;nbsp;Python confusion matrix" vertex="1">
           <mxGeometry height="55" width="250" x="410" y="613" as="geometry" />
