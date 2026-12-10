@@ -11,10 +11,14 @@ received = [None] * 10
 def ReadData():
     # MAC-address on Linux/Windows and UUID on Mac (Darwin).
     if sys.platform == "darwin":
-        ser = serial.Serial()
-        ser.port = '/dev/ttyUSB1'
-        ser.open()
-        ser.read() 
+        ser = serial.Serial('/dev/ttyUSB1', 115200, timeout=None)
+        print(f"Connected to {ser.name}")
+
+        for i in range(9):
+            received[i] = ser.readline()
+            # print(received[i].decode('utf-8').strip())
+        ser.close()
+        
     else:
         ser = serial.Serial('COM14', 115200, timeout=None)
         print(f"Connected to {ser.name}")
