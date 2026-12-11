@@ -217,7 +217,7 @@ class RandomForest:
 # X direction down => X = 1800, label = 0
 # X direction up => X = 1200, label = 1
 # etc.
-data = np.zeros((600,4))
+# data = np.zeros((600,4))
 # data[0:100,:] = np.array([1800,1500,1500,0])
 # data[100:200,:] = np.array([1200,1500,1500,1])
 # data[200:300,:] = np.array([1500,1800,1500,2])
@@ -226,29 +226,37 @@ data = np.zeros((600,4))
 # data[500:600,:] = np.array([1500,1500,1200,5])
 # data[:,0:3] = data[:,0:3] + 70*np.random.rand(600, 3)
 
-
-
-
 def init_testdata():
     global data
-    ROWS_PER_FILE = 100
+    LABEL_AMOUNT = 3
+    MEAS_AMOUNT_PER_LABEL = 5
+    ROWS_PER_FILE = 4400
+
     
-    filelist = sorted(glob.glob('../kmeans/*[0-5]/sensordata_*')) # https://stackoverflow.com/a/3348761
-    print(filelist)
-    len_filelist = len(filelist)
+    filelist = sorted(glob.glob('sum*[1][0-5]/sensordata_*')) # https://stackoverflow.com/a/3348761
+    # print(filelist)
+    # len_filelist = len(filelist)
 
-    # data = np.zeros((ROWS_PER_FILE * len_filelist, 3))
+    # MIN, MAX, standart deviation and label for every measurement
+    data = np.zeros((LABEL_AMOUNT * MEAS_AMOUNT_PER_LABEL, 4))
+    sensordata = np.zeros(ROWS_PER_FILE)
 
-    for i in range(len_filelist):
-        start = ROWS_PER_FILE * i
-        end = ROWS_PER_FILE * (i+1)
-        data[start:end] = np.loadtxt(filelist[i], delimiter=',', skiprows=1, usecols=(2,3,4, 5), dtype=int)
-    print(data)
+    for i in range(LABEL_AMOUNT):
+        for j in range(MEAS_AMOUNT_PER_LABEL):
+            measurement_index = (i*5) + j
+            sensordata[0:ROWS_PER_FILE] = np.loadtxt(filelist[measurement_index], delimiter=',', skiprows=1, dtype=int)
+            # print(f"Label: {10+i}, measurement: {j}")
+            data[measurement_index, 0] = np.min(sensordata)
+            data[measurement_index, 1] = np.max(sensordata)
+            data[measurement_index, 2] = np.std(sensordata)
+            data[measurement_index, 3] = i
+
+            # print(data[measurement_index, 2])
 
 init_testdata()
-y_data = data[:,3]
-X_data = data[:,0:3]
-N=600
+y_data = data[:, 3]
+X_data = data[:, 0:3]
+N=len(data)
 
 # Train/test
 idx = int(1 * N)
@@ -279,27 +287,13 @@ print("Random Forest teached!\n")
 # X_data[0,:] ~ 1800, 1500, 1500
 # X_data[101,:] ~ 1200, 1500, 1500
 # X_data[201,:] ~ 1500, 1800, 1500
-new_samples = np.array([X_data[0,:], X_data[101,:], X_data[201,:]])
+new_samples = np.array([X_data[3,:], X_data[8,:], X_data[13,:]])
 
 pred = forest.predict(new_samples)
 
 print("Predictions:\n")
 for i, p in enumerate(pred):
     print(f"  Measurement {i+1}: label {p}")
-    
-fig = plt.figure()
-ax = fig.add_subplot(111, projection='3d')
-
-ax.scatter(data[:,0], data[:,1], data[:,2],color='red')
-
-# Akselien nimet
-ax.set_xlabel('X-akseli')
-ax.set_ylabel('Y-akseli')
-ax.set_zlabel('Z-akseli')
-
-plt.show()
-
-
 
 tree = DecisionTree(max_depth=3)
 tree.fit(X_data, y_data)
